@@ -1,7 +1,7 @@
 import React from 'react'
-import SearchBar from './SearchBar'
-import ActiveTabs from './ActiveTabs'
-import ResultShowCase from './ResultShowCase'
+import SearchBar from '../Components/SearchBar'
+import ActiveTabs from '../Components/ActiveTabs'
+import ResultShowCase from '../Components/ResultShowCase'
 
 const HomePage = ({theme}) => {
   return (

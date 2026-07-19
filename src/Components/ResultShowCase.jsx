@@ -11,7 +11,7 @@ const ResultShowCase = () => {
   const {query,activeTab,results,loading,error} = useSelector((store)=>store.search)
   const {items} = useSelector((store)=>store.collection)
   
-  useEffect(function(){
+  useEffect(()=>{
     const getData=async()=>{
       if(!query.trim()){
         dispatch(setResults([]))
@@ -22,16 +22,14 @@ const ResultShowCase = () => {
       dispatch(setError(null))
     try{
       let data = []
-      if (activeTab=='Photos') {
+      if (activeTab==='Photos') {
        data = await fetchPhoto(query)
-       console.log('Photos Data:',data)
     }
-    else if(activeTab=='Videos'){
+    else if(activeTab==='Videos'){
        data = await fetchVideo(query)
-       console.log('Videos Data:',data)
     }
     else{
-      throw new Error('Invalid')
+      throw new Error('Invalid media type selected.')
     }
      dispatch(setResults(data))
   }
@@ -61,9 +59,7 @@ const ResultShowCase = () => {
 
   const savedCollection=(items)=>{
     if(!isSave(items.id)){
-      console.log(items)
     dispatch(addCollection(items))
-    console.log('Collection Saved!')
     toast.success('Saved in Collections!')
     }
     else{
@@ -72,29 +68,28 @@ const ResultShowCase = () => {
   }
 
   const isSave =(id)=>{
-    return items.some((item)=>item.id == id)
+    return items.some((item)=>item.id === id)
   }
 
   return (
     <div>
-      {/* <button onClick={getData}>GetData</button> */}
-      <div className='flex flex-wrap gap-2 p-3 justify-center'>
-      {activeTab=='Photos'?
-      results.map((e,idx)=>{
-        return <div key={idx} className='w-60 h-60 bg-purple-200 rounded-lg relative overflow-hidden'>
+      <div className='md:flex md:flex-wrap grid grid-cols-2 gap-2 p-3 justify-center'>
+      {activeTab === 'Photos'?
+      results.map((e)=>{
+        return <div key={e.id} className='md:w-60 md:h-60 bg-purple-200 rounded-lg relative overflow-hidden'>
                   <button onClick={()=>savedCollection(e)} className='absolute right-0 cursor-pointer active:scale-90 p-1'><Bookmark fill={isSave(e.id)? 'black':'white'} color='black' size={24} /></button>
                   <div className='h-full w-full'>
                   <h1 className='text-sm text-white capitalize px-2 absolute bottom-0'>{e.title}</h1>
-                  <img className='h-full w-full object-cover' src={e.thumbnail}/>
+                  <img className='h-full w-full object-cover' src={e.thumbnail} alt={e.title}/>
                   </div>
               </div>
-      }):activeTab=='Videos'?
-      results.map((e,idx)=>{
-        return <div key={idx} className='w-60 h-60 bg-purple-200 rounded-lg relative overflow-hidden'>
+      }):activeTab === 'Videos'?
+      results.map((e)=>{
+        return <div key={e.id} className='w-50 h-50 md:w-60 md:h-60 bg-purple-200 rounded-lg relative overflow-hidden'>
                   <button onClick={()=>savedCollection(e)} className='absolute right-0 cursor-pointer active:scale-90 p-1'><Bookmark fill={isSave(e.id)? 'black':'white'} color='black' size={24} /></button>
                   <div className='h-full w-full'>
                   <h1 className='text-sm text-white capitalize px-2 absolute bottom-0'>{e.title}</h1>
-                  <video autoPlay muted loop className='h-full w-full object-cover' src={e.src}></video>
+                  <video autoPlay playsInline muted loop className='h-full w-full object-cover' src={e.src}></video>
                   </div>
               </div>
       }):''}
